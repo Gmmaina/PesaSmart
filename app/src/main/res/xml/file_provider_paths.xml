@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-files-path
+        name="pesa_exports"
+        path="Documents/PesaSmart/" />
+    <cache-path
+        name="pesa_cache"
+        path="." />
+</paths>

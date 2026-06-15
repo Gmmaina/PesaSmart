@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PesaSmart</string>
+    <string name="app_description">Private finance tracking for Kenya</string>
+
+    <!-- Permissions rationale -->
+    <string name="sms_permission_title">SMS Access Needed</string>
+    <string name="sms_permission_body">PesaSmart reads SMS messages from M-Pesa and your banks to automatically track transactions.\n\nOnly messages from senders you approve are read. Your messages never leave this device.</string>
+    <string name="sms_permission_allow">Allow Access</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_privacy_note">PesaSmart has no internet permission. Your data stays on your phone, encrypted.</string>
+
+    <!-- Common -->
+    <string name="ksh">KSh</string>
+    <string name="loading">Loading…</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="back">Back</string>
+</resources>

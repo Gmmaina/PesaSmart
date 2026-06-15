@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   This file describes the data extraction rules for backup and restore.
+   PesaSmart deliberately excludes ALL data from cloud backup (allowBackup=false)
+   to protect user financial privacy.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" />
+        <exclude domain="file" />
+        <exclude domain="database" />
+        <exclude domain="sharedpref" />
+        <exclude domain="external" />
+    </cloud-backup>
+    <device-transfer>
+        <!-- Allow device-to-device encrypted transfer -->
+        <include domain="database" path="pesa_secure.db" />
+        <include domain="sharedpref" path="pesa_prefs.preferences_pb" />
+    </device-transfer>
+</data-extraction-rules>
