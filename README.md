@@ -1,98 +1,45 @@
-# PesaSmart 🇰🇪
+# PesaSmart
 
-**A secure, offline-first personal finance tracker for Kenyan users.**
+PesaSmart is a personal finance tracker built specifically for the Kenyan context. It helps you keep track of your spending by automatically reading and organizing transaction messages from M-Pesa and various local banks. The core philosophy of the app is privacy; it is designed to be completely offline and secure, ensuring that your financial data never leaves your phone.
 
-PesaSmart automatically reads M-Pesa and bank SMS messages to track your financial transactions, giving you clear spending insights — all without ever sending your data to a server.
+## Key Features
 
----
+The app automates the tedious parts of expense tracking while keeping you in control of your data:
 
-## 🚀 Features
+* **Automatic Transaction Tracking**: It uses specialized patterns to detect and parse SMS notifications from M-Pesa (including Paybills, Buy Goods, and Airtime), Equity Bank, KCB, and NCBA.
+* **Simple Dashboard**: Provides a clear view of your net balance and a breakdown of what you've received versus what you've spent.
+* **Budgeting**: You can set monthly limits for different spending categories and get notified when you're getting close to your limit.
+* **Privacy and Security**: All data is stored in an encrypted database on your device. There is no internet permission, so it is impossible for the app to send your data anywhere. You can also lock the app using a PIN or your phone's biometric sensors.
+* **Data Portability**: Even though it's offline, you can export your transaction history to CSV or PDF if you need to use it elsewhere.
+* **Insights**: Simple, local analysis of your spending habits to help you understand where your money goes.
 
-- 📩 **Automatic SMS Parsing**: Real-time detection of M-Pesa, Equity Bank, KCB, and NCBA transactions using advanced regex patterns.
-- 📊 **Smart Dashboard**: Instantly view your net balance, income vs. expenses, and recent activities.
-- 🎯 **Budget Management**: Set monthly limits per category and receive alerts when approaching or exceeding them.
-- 🔐 **Privacy First**: 
-    - **100% Offline**: No internet permission requested. Your data never leaves your device.
-    - **Encrypted Database**: Uses SQLCipher with AES-256 encryption.
-    - **App Lock**: Protect your financial data with a PIN or biometric (Fingerprint/Face) authentication.
-- 📤 **Export & Reports**: Generate and share CSV or PDF reports of your transactions.
-- 💡 **Insights**: AI-driven (local) insights into your spending habits and trends.
+## How it Works
 
----
+The project is built using modern Android standards to ensure it's fast and reliable:
 
-## 🏗 Architecture
+* **UI**: Built entirely with Jetpack Compose for a smooth, modern interface.
+* **Storage**: Uses a Room database encrypted with AES-256 via SQLCipher.
+* **Background Processing**: Uses WorkManager to look for new transaction messages even when the app isn't open.
+* **Dependency Injection**: Uses Hilt to keep the code clean and maintainable.
 
-The project follows modern Android development best practices with a clean, modular architecture:
+## SMS Support
 
-- **UI**: Jetpack Compose with MVVM pattern.
-- **Domain**: Pure Kotlin business logic, including models, repository interfaces, and use cases.
-- **Data**: Room persistence with SQLCipher for encryption, SMS parsers, and repository implementations.
-- **Dependency Injection**: Hilt for robust and testable dependency management.
-- **Background Work**: WorkManager handles periodic SMS synchronization and budget monitoring.
+Currently, the app has specialized support for:
 
-```text
-app/src/main/java/ke/pesasmart/app/
-├── data/           # Repositories, DAO, Entities, SMS Parsers
-├── di/             # Hilt Modules
-├── domain/         # Models, Repository Interfaces, Use Cases
-├── navigation/     # Compose Navigation Graph
-├── security/       # Encryption & App Lock logic
-├── ui/             # Compose Screens & ViewModels
-└── worker/         # Background Workers
-```
+* **M-Pesa**: Handles almost all transaction types including person-to-person transfers, merchant payments, airtime, and withdrawals.
+* **Local Banks**: Includes specific parsers for Equity Bank, KCB, and NCBA Bank alerts.
+* **Generic Support**: A fallback system picks up other bank messages that use standard KES/KSh formatting.
 
----
+## Setup and Development
 
-## 🛠 Tech Stack
+If you want to build the project yourself:
 
-- **UI**: Jetpack Compose
-- **Database**: Room + SQLCipher (AES-256)
-- **DI**: Hilt
-- **Async**: Kotlin Coroutines & Flow
-- **Background**: WorkManager
-- **Preferences**: DataStore
-- **Security**: Biometric API & Android Keystore
+1. Clone the repository: `git clone https://github.com/Gmmaina/PesaSmart.git`
+2. Open it in a recent version of Android Studio.
+3. Build the project using the included Gradle wrapper: `./gradlew assembleDebug`
 
----
+## A Note on Security
 
-## 🧪 SMS Parsing Coverage
+PesaSmart takes a "zero trust" approach to privacy. We intentionally did not include the internet permission in the manifest, which means the Android OS prevents the app from making any network calls. The encryption key for your data is stored in the hardware-backed Android Keystore, making it extremely difficult for other apps or users to access your financial information.
 
-| Provider | Parsing Support |
-| :--- | :--- |
-| **M-Pesa** | Sent, Received, Paybill, Till, Airtime, Withdrawals |
-| **Equity Bank** | Debit & Credit notifications |
-| **KCB Bank** | Debit & Credit notifications |
-| **NCBA Bank** | Basic transaction alerts |
-| **Generic** | Fallback for other banks based on KES/KSh keywords |
-
----
-
-## 🛠 Setup & Build
-
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/gideon/PesaSmart.git
-   ```
-2. **Open in Android Studio**: Use Ladybug (2024.2.1) or newer.
-3. **Build**:
-   ```bash
-   ./gradlew assembleDebug
-   ```
-4. **Run Tests**:
-   ```bash
-   ./gradlew test
-   ```
-
----
-
-## 🛡 Security Design
-
-PesaSmart is built with a "Zero Trust" approach to your financial privacy:
-- **No Internet Permission**: Enforced by the Android system.
-- **Deterministic Key Derivation**: The database passphrase is derived from a 128-bit AES key securely stored in the Android Keystore.
-- **Randomized Encryption Disabled for ECB**: Optimized for deterministic database key derivation while maintaining high security.
-- **Secure Screens**: Screenshots are disabled in production builds to prevent accidental data leaks.
-
----
-
-Built with ❤️ for Kenya.
+Built for Kenya.
